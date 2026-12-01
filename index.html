@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GIEC | Georgian International Energy Corporation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D172B;--deep:#162542;--blue:#217EFF;--grey:#B0B4BF;--light:#F9F9F7;--ink:#0D172B}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Archivo',system-ui,sans-serif;background:var(--navy);color:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block}
+h1,h2,h3,p{margin:0}
+.eyebrow{font-size:13px;letter-spacing:.04em;font-weight:500}
+.pill{border:1px solid currentColor;border-radius:4px;box-sizing:border-box;height:34px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:13px;line-height:1;font-weight:500;background:linear-gradient(var(--blue),var(--blue)) no-repeat left center/0% 100%;transition:background-size .5s cubic-bezier(.65,0,.35,1),color .4s ease,border-color .4s ease}
+.pill:hover{background-size:100% 100%;border-color:var(--blue);color:#fff!important}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;transition:background .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
+nav.hide{transform:translateY(-100%)}
+nav.solid{background:rgba(13,23,43,.92);backdrop-filter:blur(8px)}
+nav .links{display:flex;gap:44px;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+nav .links a:hover{color:#5AA0FF}
+nav .links span{margin-left:12px}
+/* scroll cue */
+:root{--cue-right:32px;--cue-bottom:40px;--cue-line:90px}
+.cue{position:fixed;right:var(--cue-right);bottom:var(--cue-bottom);z-index:15;display:flex;flex-direction:row;align-items:flex-end;gap:16px;font-size:13px;font-weight:500;letter-spacing:.02em;color:#fff;transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1),color .3s}
+.cue i{position:relative;display:block;width:1px;height:var(--cue-line);background:rgba(255,255,255,.3);overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:0;width:100%;height:45%;background:#fff;animation:cue 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}100%{transform:translateY(230%)}}
+.cue:hover{color:#5AA0FF}.cue:hover i::after{background:#5AA0FF}
+.cue.gone{opacity:0;transform:translateY(16px);pointer-events:none}
+@media(max-width:900px){footer .top{display:grid;grid-template-columns:1fr 1fr}footer .brand{grid-column:1/-1}footer .cols{grid-column:1/-1}footer{padding:50px 20px 24px}:root{--cue-right:16px;--cue-bottom:24px;--cue-line:60px}.cue{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.cue i::after{animation:none;height:100%}}
+/* hero */
+:root{--hh:max(100vh,640px)}
+.hero{position:fixed;top:0;left:0;width:100%;height:var(--hh);overflow:hidden;z-index:0}
+.spacer{height:var(--hh)}
+.over{position:relative;z-index:2}
+.veil{height:420px;margin-top:-420px;pointer-events:none;background:linear-gradient(180deg,rgba(13,23,43,0) 0%,rgba(13,23,43,.18) 25%,rgba(13,23,43,.55) 55%,rgba(13,23,43,.88) 80%,#0D172B 100%)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;will-change:transform}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,23,43,.55) 0%,rgba(13,23,43,.45) 40%,rgba(13,23,43,.55) 70%,var(--navy) 100%)}
+.hero .tx{position:absolute;z-index:2;left:98px;top:150px;max-width:640px;will-change:transform,opacity}
+.hero .tx .eyebrow{font-size:10px;letter-spacing:.06em}
+.hero h1{margin-top:14px;font-size:clamp(34px,3.4vw,50px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:var(--navy);opacity:var(--dim,0);pointer-events:none}
+.fade{height:170px;background:linear-gradient(180deg,var(--navy),var(--navy))}
+/* about */
+.about{background:var(--navy);padding:60px 0 150px}
+.about .top{display:grid;grid-template-columns:1.05fr .9fr;gap:130px;padding:0 90px;align-items:start}
+.about h2{margin-top:20px;font-size:clamp(40px,4.4vw,66px);line-height:1.02;font-weight:600;letter-spacing:-.025em}
+.about p{margin-top:52px;font-size:19px;line-height:1.55;max-width:600px}
+.about .pill{margin-top:34px;}
+.stats{border-top:1px solid rgba(176,180,191,.55)}
+.stats .row{padding:34px 0 34px;border-bottom:1px solid rgba(176,180,191,.55)}
+.stats .n{font-size:clamp(64px,6.4vw,96px);line-height:1;font-weight:600;letter-spacing:-.03em}
+.stats .n .cnt{font-variant-numeric:tabular-nums}
+.stats .n small{font-size:.38em;letter-spacing:0;margin-left:10px;color:var(--grey);font-weight:600}
+.stats .l{margin-top:12px;font-size:13px;color:#fff;max-width:300px;line-height:1.35}
+.about .pics{margin-top:90px;display:flex;justify-content:center;gap:clamp(48px,7vw,120px);align-items:flex-start;padding:0 90px}
+.about .pics .a{width:min(570px,40%);aspect-ratio:250/187;margin-top:50px}
+.about .pics .b{width:min(408px,28%);aspect-ratio:178/232}
+.about .pics .a,.about .pics .b{overflow:hidden}
+.about .pics img{width:100%;height:100%;object-fit:cover;scale:1.18;will-change:translate}
+/* what we do */
+.wwd{background:var(--light);color:var(--ink);padding:90px 0 110px}
+.wwd .head{display:flex;justify-content:space-between;gap:60px;padding:0 90px 0 195px;align-items:flex-end}
+.wwd h2{margin-top:18px;font-size:clamp(52px,6.4vw,96px);line-height:1.04;font-weight:700;letter-spacing:-.035em}
+.wwd .r{max-width:360px;font-size:14px;line-height:1.55;padding-bottom:8px}
+.wwd .r .pill{margin-top:20px;color:#4A5468}
+.list{margin:46px 90px 0;border-top:1px solid #C9CEDA}
+.item{display:grid;grid-template-columns:70px 1fr 340px 150px;align-items:center;padding:20px 0;border-bottom:1px solid #C9CEDA;}
+.item .no{font-size:13px;font-weight:600;padding-left:22px}
+.item h3{font-size:clamp(34px,3.6vw,56px);font-weight:600;letter-spacing:-.02em;transition:color .4s ease,transform .8s cubic-bezier(.22,.8,.2,1);will-change:transform}
+.item:hover h3{transform:translateX(24px)}
+.item:hover h3{color:var(--blue)}
+.item .m{font-size:14px}
+.item .t{width:144px;height:92px;overflow:hidden;background:#162542;transition:transform .8s cubic-bezier(.22,.8,.2,1)}
+.item:hover .t{transform:scale(1.06)}
+.item .t img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .6s ease,transform 1s cubic-bezier(.22,.8,.2,1)}
+.item:hover .t img{filter:none;transform:scale(1.12)}
+/* projects */
+.proj{position:relative;height:100vh;min-height:640px;overflow:hidden;background:var(--navy)}
+.proj>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 2s}
+.proj:hover>img{transform:scale(1.04)}
+.proj::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,23,43,.7))}
+.proj .tx{position:absolute;z-index:2;left:64%;bottom:80px;right:60px}
+.proj .eyebrow{font-size:11px;opacity:.9}
+.proj h2{margin-top:6px;font-size:clamp(26px,2.9vw,42px);line-height:1.05;font-weight:600;letter-spacing:-.02em}
+.proj .pill{margin-top:18px;}
+/* news */
+.news{background:var(--light);color:var(--ink);padding:100px 0 110px}
+.news .head{display:flex;justify-content:space-between;gap:60px;padding:0 90px 0 85px;align-items:flex-end}
+.news h2{margin-top:18px;font-size:clamp(44px,5vw,72px);line-height:1.04;font-weight:700;letter-spacing:-.03em}
+.news .r{max-width:340px;font-size:14px;line-height:1.55;padding-bottom:6px}
+.news .r .pill{margin-top:20px;color:#4A5468}
+.cards{margin:80px 90px 0 208px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.card .im{aspect-ratio:148/155;overflow:hidden;background:#162542}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover .im img{transform:scale(1.07)}
+.card small{display:block;margin-top:22px;font-size:12px;color:#4A5468}
+.card h3{margin-top:10px;font-size:20px;line-height:1.15;font-weight:600;letter-spacing:-.01em}
+.card p{margin-top:12px;font-size:12px;line-height:1.5;color:#4A5468}
+.card:hover h3{color:var(--blue)}
+/* career */
+.career{background:var(--deep);padding:100px 90px 110px;display:flex;justify-content:space-between;gap:60px;align-items:flex-end}
+.career h2{margin-top:20px;font-size:clamp(48px,6.2vw,92px);line-height:1;font-weight:600;letter-spacing:-.03em}
+.career .r{max-width:340px;font-size:14px;line-height:1.55;padding-bottom:10px}
+.career .r .pill{margin-top:20px;}
+/* footer */
+footer{background:var(--deep);padding:70px 90px 24px}
+footer .top{display:grid;grid-template-columns:1.9fr 1fr 2fr;gap:40px;align-items:start}
+footer .brand p{margin-top:22px;font-size:15px;line-height:1.55;color:var(--grey)}
+footer .fnav{display:flex;flex-direction:column;gap:13px;font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+footer .fnav a:hover{color:#5AA0FF}
+footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-top:2px;font-size:15px}
+footer .cols b{display:block;font-weight:500;font-size:15px;color:var(--blue);letter-spacing:.1em;margin-bottom:26px}
+footer .cols a{display:table;margin-bottom:18px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+footer .cols a:hover{color:#5AA0FF}
+footer .bot{margin-top:110px;display:flex;justify-content:space-between;font-size:13px;color:var(--grey)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.grp .u{opacity:0;transform:translateY(16px);transition:opacity .8s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.grp .pill.u{transition:opacity .8s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),background-size .5s cubic-bezier(.65,0,.35,1),color .4s ease,border-color .4s ease}
+.grp.in .u{opacity:1;transform:none}
+.ttl .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.ttl .w>i,.ttl .ln>i{display:inline-block;font-style:normal;transform:translateY(108%)}
+.grp.in .ttl .w>i,.grp.in .ttl .ln>i{animation:up .95s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes up{from{transform:translateY(108%)}to{transform:none}}
+.ttl .ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+/* blue fill on hover, line after line */
+.fillh .ln>i{background:linear-gradient(#217EFF,#217EFF) no-repeat 0 0/0% 100%,linear-gradient(var(--ink),var(--ink));background-size:0% 100%,100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;transition:background-size .9s cubic-bezier(.45,.05,.2,1)}
+.fillh:hover .ln>i{background-size:100% 100%,100% 100%}
+.fillh:hover .ln:nth-child(2)>i{transition-delay:.9s}
+.dots,nav::after{height:1px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 2px,transparent 2px 6px);background-size:6px 1px;animation:dashmove .55s linear infinite}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:0}
+@keyframes dashmove{from{background-position:0 0}to{background-position:-6px 0}}}
+@media(prefers-reduced-motion:reduce){nav::after,.dots{animation:none}.grp .u{opacity:1;transform:none}.ttl .w>i,.ttl .ln>i{transform:none;animation:none!important}}
+@media(max-width:900px){.hero .tx{left:20px;right:20px}.about .top,.career,.wwd .head,.news .head,footer .top{display:block}.about .top,.wwd .head,.news .head,.career,footer{padding-left:20px;padding-right:20px}.about .top>div+div{margin-top:50px}.about .pics,.list,.cards{margin-left:20px;margin-right:20px;padding:0}.about .pics{flex-direction:column}.about .pics .a,.about .pics .b{width:100%;margin-top:0}.item{grid-template-columns:40px 1fr 90px}.item .m{display:none}.item .t{width:90px;height:60px}.cards{grid-template-columns:1fr}.proj .tx{left:20px}nav .links{gap:16px}.career .r,.wwd .r,.news .r{margin-top:30px}footer .cols{padding-top:30px;gap:40px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style></head>
+<body>
+<a class="cue" id="cue" href="#about" aria-label="Scroll down"><span>Scroll to discover more</span><i></i></a>
+<nav id="nav">
+  <a href="#top" aria-label="GIEC"><svg role="img" aria-label="GIEC" viewBox="0 0 698.5 190.8" width="118" xmlns="http://www.w3.org/2000/svg" style=""><path fill="#217EFF" d="M151.0 84.2L148.8 83.8L92.0 156.0L36.8 156.0L10.0 182.5L9.8 190.0L98.2 190.8L106.2 189.0L115.5 184.0L124.8 173.8L151.0 139.5ZM100.0 39.0L100.0 73.5L154.8 74.0L155.0 141.0L181.2 168.0L189.5 168.5L189.8 72.5L187.8 64.2L183.5 55.8L175.8 47.2L171.5 44.2L158.5 39.2ZM0.8 21.8L0.0 117.0L2.0 125.8L6.2 134.5L15.2 144.0L22.5 148.2L30.8 151.0L89.8 151.5L89.8 116.8L35.0 116.2L34.8 49.2L8.2 22.2ZM180.0 0.5L89.8 0.0L81.5 2.2L74.5 6.2L68.8 12.0L38.8 51.0L38.8 106.5L41.8 106.5L97.2 35.0L153.0 34.5L180.0 7.5Z"/><path fill="#FFFFFF" d="M579.2 63.2L575.0 75.2L575.0 115.0L579.2 126.8L588.5 135.8L596.2 139.0L602.2 139.8L698.5 139.5L698.2 116.2L602.0 116.2L597.8 111.5L597.8 78.5L601.0 74.2L698.0 73.8L698.5 50.8L600.2 50.5L592.0 52.5L587.8 54.8ZM445.5 51.2L446.0 139.5L569.0 139.0L568.2 116.5L469.5 116.8L468.0 115.5L468.0 107.8L469.5 106.5L564.0 106.8L564.0 83.5L469.5 83.8L468.0 82.5L468.0 74.8L469.5 73.5L568.2 73.8L568.2 50.5ZM281.8 63.8L278.0 73.5L278.0 116.5L283.0 128.2L291.2 135.8L299.2 139.0L304.5 139.8L351.2 139.8L378.2 118.0L379.2 139.5L401.8 139.0L401.0 88.5L378.8 88.8L342.2 116.8L306.0 116.5L303.0 115.2L300.8 112.2L300.8 78.0L302.8 75.0L305.2 73.8L401.0 73.8L401.0 50.5L302.5 50.5L295.5 52.2L289.8 55.2ZM412.5 50.2L412.0 139.5L435.2 140.0L435.8 50.8Z"/></svg></a>
+  <div class="links"><a href="#about">About</a><a href="#proj">Projects</a><a href="#news">News</a><a href="#career">Career</a><span>GE</span></div>
+</nav>
+
+<header class="hero" id="top">
+  <img src="images/hero.jpg" alt="Solar panels under a cloudy sky">
+  <div class="tx"><div class="eyebrow">+ GEORGIAN INTERNATIONAL ENERGY CORPORATION</div><h1>We turn Georgia's natural resources into stable energy</h1></div>
+</header>
+<div class="spacer"></div>
+<div class="over">
+<div class="veil"></div>
+
+
+<section class="about" id="about">
+  <div class="top">
+    <div class="rv"><div class="eyebrow">+ ABOUT US</div><h2>Energy that keeps the country moving</h2>
+      <p>GIEC is an energy hub that brings hydro, solar and thermal generation together. We are the reliable support that powers Georgia's economy and everyday life, especially when it matters most.</p>
+      <a class="pill" href="#">learn more</a></div>
+    <div class="stats rv">
+      <div class="row"><div class="n"><span class="cnt" data-to="350">350</span><small>MW</small></div><div class="l">total installed capacity</div></div>
+      <div class="row" style="border-bottom:1px solid rgba(176,180,191,.55)"><div class="n"><span class="cnt" data-to="8">8</span></div><div class="l">hydropower plants, plus gas-fired thermal. The only company in Georgia to own and operate both.</div></div>
+    </div>
+  </div>
+  <div class="pics">
+    <div class="a rv"><img src="images/about-dam.jpg" alt="Hydropower dam on a reservoir"></div>
+    <div class="b rv"><img src="images/about-engineer.jpg" alt="Engineer in a hard hat walking through a plant"></div>
+  </div>
+</section>
+
+<section class="wwd" id="what">
+  <div class="head rv"><div><div class="eyebrow">+ WHAT WE DO</div><h2 class="fillh"><span class="ln"><i style="--i:0">More solar.</i></span><span class="ln"><i style="--i:1">More wind.</i></span></h2></div>
+    <div class="r"><p>We're developing solar and wind projects alongside our hydro plants, to add renewable capacity for the country.</p><a class="pill" href="#">learn more</a></div></div>
+  <div class="list">
+    <a class="item rv" href="#"><span class="no">01</span><h3>Hydropower</h3><span class="m">8 Plants</span><span class="t"><img src="images/hydropower.jpg" alt=""></span></a>
+    <a class="item rv" href="#"><span class="no">02</span><h3>Thermal</h3><span class="m">Gas-fired Plants</span><span class="t"><img src="images/thermal.jpg" alt=""></span></a>
+    <a class="item rv" href="#"><span class="no">03</span><h3>Solar</h3><span class="m">in Development</span><span class="t"><img src="images/solar.jpg" alt=""></span></a>
+    <a class="item rv" href="#"><span class="no">04</span><h3>Wind</h3><span class="m">in Development</span><span class="t"><img src="images/wind.jpg" alt=""></span></a>
+  </div>
+</section>
+
+<section class="proj" id="proj">
+  <img src="images/projects.jpg" alt="Aerial view of wind turbines and solar fields">
+  <div class="tx rv"><div class="eyebrow">+ PROJECTS</div><h2>Some title of project or general projects texts</h2><a class="pill" href="#">view projects</a></div>
+</section>
+
+<section class="news" id="news">
+  <div class="head rv"><div><div class="eyebrow">+ LATEST NEWS</div><h2>Discover Our Latest<br>News &amp; Articles</h2></div>
+    <div class="r"><p>Stay informed about our latest news, projects, and developments in the energy sector.</p><a class="pill" href="#">view all news</a></div></div>
+  <div class="cards">
+    <a class="card rv" href="#"><div class="im"><img src="images/news-1.jpg" alt=""></div><small>20 October 2026</small><h3>Article Title that is long and goes of two lines</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse posuere erat ac elit semper posuere....</p></a>
+    <a class="card rv" href="#"><div class="im"><img src="images/news-2.jpg" alt=""></div><small>20 October 2026</small><h3>Article Title</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse posuere erat ac elit semper posuere....</p></a>
+    <a class="card rv" href="#"><div class="im"><img src="images/news-3.jpg" alt=""></div><small>20 October 2026</small><h3>Article Title</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse posuere erat ac elit semper posuere....</p></a>
+  </div>
+</section>
+
+<section class="career" id="career">
+  <div class="rv"><div class="eyebrow">+ CAREER</div><h2>Power your future<br>with us</h2></div>
+  <div class="r rv"><p>We're developing solar and wind projects alongside our hydro plants, to add renewable capacity for the country.</p><a class="pill" href="#">view all vacancies</a></div>
+</section>
+
+<div class="dots fsep" aria-hidden="true"></div>
+<footer>
+  <div class="top">
+    <div class="brand"><a href="#top" aria-label="GIEC"><svg role="img" aria-label="GIEC" viewBox="0 0 698.5 190.8" width="112" xmlns="http://www.w3.org/2000/svg" style=""><path fill="#217EFF" d="M151.0 84.2L148.8 83.8L92.0 156.0L36.8 156.0L10.0 182.5L9.8 190.0L98.2 190.8L106.2 189.0L115.5 184.0L124.8 173.8L151.0 139.5ZM100.0 39.0L100.0 73.5L154.8 74.0L155.0 141.0L181.2 168.0L189.5 168.5L189.8 72.5L187.8 64.2L183.5 55.8L175.8 47.2L171.5 44.2L158.5 39.2ZM0.8 21.8L0.0 117.0L2.0 125.8L6.2 134.5L15.2 144.0L22.5 148.2L30.8 151.0L89.8 151.5L89.8 116.8L35.0 116.2L34.8 49.2L8.2 22.2ZM180.0 0.5L89.8 0.0L81.5 2.2L74.5 6.2L68.8 12.0L38.8 51.0L38.8 106.5L41.8 106.5L97.2 35.0L153.0 34.5L180.0 7.5Z"/><path fill="#FFFFFF" d="M579.2 63.2L575.0 75.2L575.0 115.0L579.2 126.8L588.5 135.8L596.2 139.0L602.2 139.8L698.5 139.5L698.2 116.2L602.0 116.2L597.8 111.5L597.8 78.5L601.0 74.2L698.0 73.8L698.5 50.8L600.2 50.5L592.0 52.5L587.8 54.8ZM445.5 51.2L446.0 139.5L569.0 139.0L568.2 116.5L469.5 116.8L468.0 115.5L468.0 107.8L469.5 106.5L564.0 106.8L564.0 83.5L469.5 83.8L468.0 82.5L468.0 74.8L469.5 73.5L568.2 73.8L568.2 50.5ZM281.8 63.8L278.0 73.5L278.0 116.5L283.0 128.2L291.2 135.8L299.2 139.0L304.5 139.8L351.2 139.8L378.2 118.0L379.2 139.5L401.8 139.0L401.0 88.5L378.8 88.8L342.2 116.8L306.0 116.5L303.0 115.2L300.8 112.2L300.8 78.0L302.8 75.0L305.2 73.8L401.0 73.8L401.0 50.5L302.5 50.5L295.5 52.2L289.8 55.2ZM412.5 50.2L412.0 139.5L435.2 140.0L435.8 50.8Z"/></svg></a><p>Georgian International Energy Corporation.<br>Hydro, thermal and gas for Georgia since 2005.</p></div>
+    <div class="fnav" role="navigation" aria-label="Footer"><a href="#about">About</a><a href="#proj">Projects</a><a href="#news">News</a><a href="#career">Career</a></div>
+    <div class="cols">
+      <div><b>SOCIAL</b><a href="#">LinkedIn</a><a href="#">Facebook</a></div>
+      <div><b>CONTACT</b><a href="#">[+995 000 000 000]</a><a href="#">[email@giec.ge]</a></div>
+    </div>
+  </div>
+  <div class="bot"><span>© 2026 - 2027 Georgian International Energy Corporation</span><a href="#">Privacy policy</a></div>
+</footer>
+</div>
+<script>
+(function(){var n=document.getElementById('nav'),cue=document.getElementById('cue');
+var hero=document.querySelector('.hero'),hi=document.querySelector('.hero img'),ht=document.querySelector('.hero .tx'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,tick=false;var ly=0;
+function upd(){tick=false;var y=scrollY,vh=Math.max(innerHeight,640);n.classList.toggle('solid',y>60);cue.classList.toggle('gone',y>60);var dy=y-ly;if(y<=10||dy<-4)n.classList.remove('hide');else if(dy>4&&y>80)n.classList.add('hide');if(Math.abs(dy)>4)ly=y;
+if(reduce||y>vh*1.2)return;var p=Math.min(y/vh,1);
+hi.style.transform='scale('+(1+p*0.08)+') translateY('+(p*-40)+'px)';
+hero.style.setProperty('--dim',(p*p*.6).toFixed(3));ht.style.transform='translateY('+(p*-80)+'px)';ht.style.opacity=Math.max(1-p*1.8,0)}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+function splitWords(el){var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}var w=document.createElement('span');w.className='w';var q=document.createElement('i');q.textContent=t;q.style.setProperty('--i',i++);w.appendChild(q);f.appendChild(w)});c.parentNode.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})})(el)}
+function group(c,t){c.classList.add('grp');t.classList.add('ttl');if(!t.classList.contains('fillh'))splitWords(t);var k=0;
+c.querySelectorAll('.eyebrow,p,.pill,.row').forEach(function(u){u.classList.add('u');u.style.setProperty('--d',u.classList.contains('eyebrow')?'0s':(0.6+0.12*k++)+'s')})}
+document.querySelectorAll('.rv').forEach(function(c){var t=c.querySelector('h2');
+if(t){c.classList.remove('rv');group(c,t);io.observe(c);return}
+var p=c.previousElementSibling;if(p&&p.classList.contains('grp'))c.style.transitionDelay='.55s';io.observe(c)});
+var tx=document.querySelector('.hero .tx');group(tx,tx.querySelector('h1'));setTimeout(function(){tx.classList.add('in')},200);})();
+
+(function(){var els=document.querySelectorAll('.cnt');if(!els.length)return;
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function run(el){var to=+el.dataset.to,d=1800+to*2,t0=null;
+function f(t){if(t0===null)t0=t;var p=Math.min((t-t0)/d,1),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+if(reduce||!('IntersectionObserver' in window))return;
+els.forEach(function(el){el.textContent='0'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);var el=e.target;setTimeout(function(){run(el)},500)}})},{threshold:.6});
+els.forEach(function(el){io.observe(el)})})();
+
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var pimgs=[].slice.call(document.querySelectorAll('.about .pics img')),cards=[].slice.call(document.querySelectorAll('.news .card')),cw=document.querySelector('.news .cards'),tk=false;
+var kp=[-.09,.09],kc=[0,.11,.22];
+function cl(v,m){return Math.max(-m,Math.min(m,v))}
+function par(){tk=false;var vh=innerHeight,w=innerWidth;
+pimgs.forEach(function(im,i){var r=im.parentNode.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;
+im.style.translate='0 '+cl((r.top+r.height/2-vh/2)*kp[i%2],40)+'px'});
+if(cw){var t=cw.getBoundingClientRect().top,ref=vh*.3,d=Math.max(t-ref,0);
+cards.forEach(function(c,i){c.style.translate=w>900?'0 '+(d*kc[i%3]).toFixed(1)+'px':'none'})}}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(par)}},{passive:true});addEventListener('resize',par);par()})();
+</script>
+</body></html>
